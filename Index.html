@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Sitio Turístico</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .contenedor {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #003366;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .botones {
+            display: flex;
+            justify-content: space-between;
+        }
+        input[type="submit"], input[type="reset"] {
+            background-color: #0059b3;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 8px 15px;
+        }
+        input[type="submit"]:hover, input[type="reset"]:hover {
+            background-color: #003366;
+        }
+    </style>
+
+    <script>
+        function abrirVentana() {
+            // Abrir nueva ventana al enviar
+            const ventana = window.open('', 'nuevaVentana', 'width=800,height=600');
+            document.getElementById("formulario").target = "nuevaVentana";
+        }
+    </script>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Registro de Sitio Turístico</h2>
+        <form id="formulario" action="mostrar_datos.php" method="POST" enctype="multipart/form-data" onsubmit="abrirVentana()">
+            
+            <label for="nombre">Nombre del sitio turístico:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Mitad del Mundo" required>
+
+            <label for="descripcion">Descripción del sitio turístico:</label>
+            <textarea id="descripcion" name="descripcion" rows="4" placeholder="Breve reseña histórica o características del lugar" required></textarea>
+
+            <label for="provincia">Provincia:</label>
+            <select id="provincia" name="provincia" required>
+                <option value="">Seleccione una provincia</option>
+                <option>Pichincha</option>
+                <option>Cotopaxi</option>
+                <option>Tungurahua</option>
+                <option>Imbabura</option>
+                <option>Loja</option>
+                <option>Guayas</option>
+                <option>Manabí</option>
+            </select>
+
+            <label>Tipo de turismo:</label><br>
+            <input type="radio" name="tipo" value="Natural" required> Natural
+            <input type="radio" name="tipo" value="Cultural"> Cultural
+            <input type="radio" name="tipo" value="Aventura"> Aventura
+            <input type="radio" name="tipo" value="Gastronómico"> Gastronómico
+            <br><br>
+
+            <label>Servicios disponibles:</label><br>
+            <input type="checkbox" name="servicios[]" value="Guía turística"> Guía turística
+            <input type="checkbox" name="servicios[]" value="Hospedaje"> Hospedaje
+            <input type="checkbox" name="servicios[]" value="Alimentación"> Alimentación
+            <input type="checkbox" name="servicios[]" value="Transporte"> Transporte
+            <br><br>
+
+            <label for="imagen">Imagen representativa:</label>
+            <input type="file" id="imagen" name="imagen" accept="image/*">
+
+            <label for="correo">Correo de contacto:</label>
+            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+
+            <label for="fecha">Fecha de registro:</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <div class="botones">
+                <input type="submit" value="Enviar">
+                <input type="reset" value="Limpiar">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
